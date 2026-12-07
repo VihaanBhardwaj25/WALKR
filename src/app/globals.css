@@ -1,0 +1,228 @@
+/*
+  VOICE   Calm, precise, quietly confident. Apple-grade restraint.
+  IDEA    A walk you can watch: frosted glass laid over a living neighbourhood map.
+  PICTURE The live route itself, a park-green line tracing a dog's loop in real time.
+  COLOUR  Morning sky over a park: cool ground, collar blue for action, park green for live/safe,
+          tennis-ball yellow only on the live marker. Dawn peach + sky blue as ambient light.
+  TYPE    Inter Tight for display (tight, heavy), Inter for text, SF Pro first on Apple devices.
+*/
+@import "tailwindcss";
+@source "../";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+:root {
+  color-scheme: light dark;
+  --ground: #f4f7f8;
+  --ground-2: #e9eff1;
+  --ink: #0f1417;
+  --ink-2: #3a464d;
+  --mute: #5b676e;
+  --line: rgb(15 20 23 / 0.08);
+  --collar: #2563ff;
+  --collar-ink: #ffffff;
+  --park: #2f8f5b;
+  --park-soft: #d7eedf;
+  --ball: #d9f24a;
+  --dawn: #ffd3b5;
+  --sky: #bcd7ff;
+  --sos: #e5484d;
+  --glass: rgb(255 255 255 / 0.56);
+  --glass-strong: rgb(255 255 255 / 0.74);
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-spec: rgb(255 255 255 / 0.9);
+  --glass-shadow: rgb(30 60 90 / 0.18);
+  --map-land: #eef2ef;
+  --map-block: #e4eae6;
+  --map-road: #ffffff;
+  --map-road-major: #fff6e9;
+  --map-water: #c9def5;
+  --map-park: #cfe8d5;
+  --map-building: #d6ddd9;
+  --map-label: #6a7a73;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0b1114;
+    --ground-2: #111a1e;
+    --ink: #eef3f4;
+    --ink-2: #c3ced2;
+    --mute: #93a1a8;
+    --line: rgb(238 243 244 / 0.08);
+    --collar: #5b8cff;
+    --collar-ink: #06122e;
+    --park: #4cbb80;
+    --park-soft: #173526;
+    --dawn: #6b3d2a;
+    --sky: #1d3a66;
+    --glass: rgb(22 32 38 / 0.55);
+    --glass-strong: rgb(24 34 40 / 0.78);
+    --glass-edge: rgb(255 255 255 / 0.1);
+    --glass-spec: rgb(255 255 255 / 0.14);
+    --glass-shadow: rgb(0 0 0 / 0.5);
+    --map-land: #111b1f;
+    --map-block: #17242a;
+    --map-road: #22323a;
+    --map-road-major: #2c3d45;
+    --map-water: #12304a;
+    --map-park: #173a28;
+  --map-building: #1d2d34;
+    --map-label: #7d8f97;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ground-2: var(--ground-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-collar: var(--collar);
+  --color-collar-ink: var(--collar-ink);
+  --color-park: var(--park);
+  --color-park-soft: var(--park-soft);
+  --color-ball: var(--ball);
+  --color-dawn: var(--dawn);
+  --color-sky: var(--sky);
+  --color-sos: var(--sos);
+
+  --font-display: var(--font-inter-tight, "Inter Tight"), -apple-system, "SF Pro Display", BlinkMacSystemFont,
+    "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, "SF Pro Text", var(--font-inter, "Inter"), BlinkMacSystemFont, "Segoe UI",
+    system-ui, sans-serif;
+
+  --radius-sheet: 28px;
+  --radius-card: 20px;
+  --radius-chip: 12px;
+
+  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.035em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--glass-spec),
+    0 24px 60px -28px var(--glass-shadow);
+}
+
+@utility glass-strong {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--glass-spec),
+    0 30px 80px -30px var(--glass-shadow);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility balance {
+  text-wrap: balance;
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--collar);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+  button {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Ambient light: dawn and sky pooling behind the glass. Fixed so it never scrolls into a seam. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vmax 50vmax at 12% -8%, var(--dawn), transparent 60%),
+    radial-gradient(55vmax 45vmax at 95% 10%, var(--sky), transparent 62%),
+    radial-gradient(50vmax 40vmax at 60% 110%, var(--park-soft), transparent 65%),
+    var(--ground);
+  opacity: 0.9;
+}
+
+@keyframes walkr-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.marker-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: walkr-pulse 1.8s var(--ease-spring) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
