@@ -139,10 +139,12 @@ function RouteStage({ draw }: { draw: MotionValue<number> }) {
           {PIN_EVENTS.map((e) => (
             <Pin key={e.id} draw={draw} at={e.at} kind={e.kind} />
           ))}
-          {/* walker */}
-          <motion.circle cx={cx} cy={cy} r={44} fill="var(--park)" opacity={0.16} />
-          <motion.circle cx={cx} cy={cy} r={22} fill="var(--park)" stroke="var(--map-road)" strokeWidth={7} />
-          <motion.circle cx={cx} cy={cy} r={8} fill="var(--ball)" />
+          {/* walker, moved by transform: Safari doesn't animate SVG cx/cy as CSS */}
+          <motion.g style={{ x: cx, y: cy }}>
+            <circle r={44} fill="var(--park)" opacity={0.16} />
+            <circle r={22} fill="var(--park)" stroke="var(--map-road)" strokeWidth={7} />
+            <circle r={8} fill="var(--ball)" />
+          </motion.g>
         </WalkMap>
 
         <dl className="glass-strong absolute right-4 bottom-4 left-4 grid grid-cols-2 rounded-[18px] px-4 py-3">

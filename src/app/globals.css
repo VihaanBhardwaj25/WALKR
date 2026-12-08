@@ -209,6 +209,25 @@
   animation: walkr-pulse 1.8s var(--ease-spring) infinite;
 }
 
+/* A slow breath for the hero walker: calmer than the pulse on the full tracker. */
+@keyframes walkr-breathe {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.14;
+  }
+}
+
+.marker-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: walkr-breathe 2.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
