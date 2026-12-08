@@ -130,7 +130,7 @@ export function PricingToggle() {
                       {...cardMotion(i, reduce)}
                       className={cn(
                         "flex flex-col rounded-[24px] p-6 sm:p-7",
-                        plan.featured ? "glass-strong ring-2 ring-collar" : "glass",
+                        plan.featured ? "glass-strong outline-2 -outline-offset-1 outline-collar" : "glass",
                       )}
                     >
                       <div className="flex items-center justify-between gap-3">
