@@ -176,7 +176,7 @@ export const ROADS: Road[] = [
   { id: "cmh", name: "CMH Road", d: H(150), major: true, labelAt: { x: 1110, y: 138 } },
   { id: "h330", name: "12th Main", d: H(330), labelAt: { x: 1110, y: 320 } },
   { id: "h480", d: H(480) },
-  { id: "h630", name: "7th Cross", d: H(630), labelAt: { x: 1200, y: 620 } },
+  { id: "h630", name: "7th Cross", d: H(630), labelAt: { x: 1130, y: 620 } },
   { id: "h800", d: H(800) },
   { id: "h950", name: "Double Road", d: H(950), major: true, labelAt: { x: 1110, y: 938 } },
   { id: "h1100", d: H(1100) },

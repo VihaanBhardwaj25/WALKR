@@ -190,7 +190,11 @@ export function WalkMap({
           {LANDMARKS.map((l) => (
             <g key={l.id}>
               <circle cx={l.at.x} cy={l.at.y} r={9 * ls} fill="var(--ink-2)" stroke="var(--map-road)" strokeWidth={4 * ls} />
-              <text x={l.at.x + 18 * ls} y={l.at.y - 16 * ls}>
+              <text
+                x={l.at.x > 900 ? l.at.x - 18 * ls : l.at.x + 18 * ls}
+                y={l.at.y - 16 * ls}
+                textAnchor={l.at.x > 900 ? "end" : "start"}
+              >
                 {l.label}
               </text>
             </g>
