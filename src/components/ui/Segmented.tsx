@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
-import { motion } from "motion/react";
+import { motion, type Transition } from "motion/react";
 import { useId, type ReactNode } from "react";
 
 export type SegmentOption<T extends string> = { value: T; label: ReactNode };
@@ -15,6 +15,7 @@ export function Segmented<T extends string>({
   label,
   className,
   size = "md",
+  transition = spring,
 }: {
   options: SegmentOption<T>[];
   value: T;
@@ -22,6 +23,8 @@ export function Segmented<T extends string>({
   label: string;
   className?: string;
   size?: "sm" | "md";
+  /** how the selected pill travels between options */
+  transition?: Transition;
 }) {
   const id = useId();
   return (
@@ -44,7 +47,7 @@ export function Segmented<T extends string>({
             {active && (
               <motion.span
                 layoutId={`seg-${id}`}
-                transition={spring}
+                transition={transition}
                 className="absolute inset-0 rounded-full bg-ink shadow-[0_6px_18px_-8px_rgb(0_0_0/0.5)]"
               />
             )}
